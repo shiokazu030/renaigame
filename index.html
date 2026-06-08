@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1d1724" />
+    <meta name="description" content="恋愛依存から抜け出すためのストーリー型5ステージ診断。" />
+    <meta property="og:title" content="恋愛依存脱出ゲーム診断" />
+    <meta property="og:description" content="5つの選択で、あなたの恋愛依存タイプがわかる。" />
+    <meta property="og:type" content="website" />
+    <title>恋愛依存脱出ゲーム診断</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app" id="app">
+      <section class="screen screen-active" id="startScreen" aria-labelledby="startTitle">
+        <div class="status-pill">escape game / 5 rooms</div>
+        <div class="moon" aria-hidden="true"></div>
+        <h1 id="startTitle">恋愛依存<br />脱出ゲーム診断</h1>
+        <p class="lead">
+          既読の部屋、約束の駅、予定表の迷路。
+          5つの部屋で選択を重ね、最後の扉を開けてください。
+        </p>
+        <div class="start-panel">
+          <span>依存ゲージを上げすぎず、鍵のかけらを集めると脱出成功度が上がります。</span>
+        </div>
+        <div class="companion-select" aria-label="相棒キャラ選択">
+          <p>一緒に脱出する相棒を選ぶ</p>
+          <div class="companion-options" id="companionOptions"></div>
+        </div>
+        <button class="primary-button" id="startButton" type="button">脱出ゲームを開始</button>
+        <p class="tiny">所要時間1分。結果はSNSでシェアできます。</p>
+      </section>
+
+      <section class="screen" id="stageScreen" aria-live="polite">
+        <div class="topbar">
+          <span id="stageLabel">Stage 1</span>
+          <span id="progressText">1 / 5</span>
+        </div>
+        <div class="progress" aria-hidden="true">
+          <span id="progressBar"></span>
+        </div>
+
+        <div class="game-hud" aria-label="ゲーム状況">
+          <div class="hud-card">
+            <span>依存ゲージ</span>
+            <strong id="dangerText">40%</strong>
+            <div class="danger-meter" aria-hidden="true"><span id="dangerBar"></span></div>
+          </div>
+          <div class="hud-card">
+            <span>鍵のかけら</span>
+            <strong id="keyText">0 / 5</strong>
+            <div class="key-row" id="keyRow" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="room-visual" aria-hidden="true">
+          <div class="door" id="doorVisual">
+            <span id="doorNumber">01</span>
+          </div>
+          <div class="mini-character" id="stageCompanion">
+            <span class="hair"></span>
+            <span class="face">
+              <i class="eye eye-left"></i>
+              <i class="eye eye-right"></i>
+              <i class="mouth"></i>
+            </span>
+            <span class="body"></span>
+          </div>
+          <div class="signal" id="signalText">LOCKED</div>
+        </div>
+
+        <article class="story-card">
+          <p class="chapter" id="chapterText"></p>
+          <h2 id="stageTitle"></h2>
+          <p class="scene" id="stageScene"></p>
+        </article>
+
+        <p class="game-log" id="gameLog">コマンドを選択してください。</p>
+        <div class="choices" id="choices"></div>
+      </section>
+
+      <section class="screen" id="resultScreen" aria-labelledby="resultType">
+        <div class="status-pill">escape result</div>
+        <div class="result-companion">
+          <div class="mini-character" id="resultCompanion">
+            <span class="hair"></span>
+            <span class="face">
+              <i class="eye eye-left"></i>
+              <i class="eye eye-right"></i>
+              <i class="mouth"></i>
+            </span>
+            <span class="body"></span>
+          </div>
+          <p id="companionResultText"></p>
+        </div>
+        <div class="escape-rank" id="escapeRank"></div>
+        <p class="result-kicker" id="resultKicker"></p>
+        <h2 id="resultType"></h2>
+        <p class="result-copy" id="resultCopy"></p>
+
+        <div class="result-box">
+          <h3>脱出ミッション</h3>
+          <p id="missionText"></p>
+        </div>
+
+        <div class="score-list" id="scoreList" aria-label="タイプ別スコア"></div>
+
+        <div class="actions">
+          <a class="line-button" id="lineButton" href="#" target="_blank" rel="noopener">LINEで脱出ルートを受け取る</a>
+          <a class="note-link" id="noteLink" href="#" target="_blank" rel="noopener">noteで詳しい解説を読む</a>
+          <button class="ghost-button" id="shareButton" type="button">結果をシェア</button>
+          <button class="ghost-button" id="retryButton" type="button">もう一度診断する</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
