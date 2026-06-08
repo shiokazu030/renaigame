@@ -1,6 +1,6 @@
 const CONFIG = {
-  lineUrl: "https://lin.ee/REPLACE_ME",
-  noteUrl: "https://note.com/REPLACE_ME",
+  lineUrl: "https://lin.ee/9ur9R55",
+  noteUrl: "https://note.com/shindan_labo/n/nf2c21a1bf98e",
   shareUrl: location.href,
 };
 
